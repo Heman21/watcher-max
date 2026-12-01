@@ -33,7 +33,7 @@ except Exception:  # pragma: no cover
 # A word or two from the film's title, as it appears on the IMAX site.
 # Punctuation and capitals don't matter. Every version that matches is
 # watched (e.g. "Odyssey" covers both the 70MM and the laser screenings).
-FILM = "DUNE: PART THREE"
+FILM = "Narnia"
 
 # Set to True if you're an IMAX Melbourne member. Members can often book
 # about an hour before everyone else, and you'll be alerted at that time.
