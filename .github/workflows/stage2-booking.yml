@@ -1,0 +1,30 @@
+name: "Stage 2 - Are tickets on sale?"
+ 
+on:
+  schedule:
+    - cron: "*/10 * * * *"   # every 10 minutes
+  workflow_dispatch:
+    inputs:
+      test_film:
+        description: "Test with a film that's on sale now (leave blank for a normal run)"
+        required: false
+        default: ""
+ 
+permissions:
+  contents: read
+ 
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - run: python watcher.py booking
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          TEST_FILM: ${{ inputs.test_film }}
+ 
